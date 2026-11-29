@@ -9,7 +9,15 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONF_PATH = ROOT / "sr_ai_secure_final.conf"
-SNAP_PATH = ROOT / "versions" / "sr_ai_secure_final_20261129_3.conf"
+
+
+def _resolve_snapshot_path(text: str) -> tuple[str, pathlib.Path]:
+    m = re.search(r"^# Shadowrocket Config Version:\s*((\d{4})\.(\d{2})\.(\d{2})(?:\.(\d+))?)\s*$", text, re.MULTILINE)
+    if not m:
+        raise AssertionError("Missing '# Shadowrocket Config Version: YYYY.MM.DD[.N]' header")
+    version_str, yyyy, mm, dd, rev = m.groups()
+    suffix = f"_{rev}" if rev else ""
+    return version_str, ROOT / "versions" / f"sr_ai_secure_final_{yyyy}{mm}{dd}{suffix}.conf"
 
 
 def _parse_proxy_group_lines(text: str) -> dict[str, str]:
@@ -69,9 +77,13 @@ class FallbackProxyGroupTests(unittest.TestCase):
 
     def test_snapshot_and_no_private_ips_or_secrets(self):
         text = CONF_PATH.read_text(encoding="utf-8")
-        self.assertIn("# Shadowrocket Config Version: 2026.11.29.3", text)
-        self.assertTrue(SNAP_PATH.exists())
-        self.assertEqual(SNAP_PATH.read_text(encoding="utf-8"), text)
+        version_str, snap_path = _resolve_snapshot_path(text)
+        self.assertGreaterEqual(
+            tuple(int(x) for x in version_str.split(".")),
+            (2026, 11, 29, 4),
+        )
+        self.assertTrue(snap_path.exists(), f"Missing matching archive snapshot {snap_path.name}")
+        self.assertEqual(snap_path.read_text(encoding="utf-8"), text)
 
         forbidden_markers = (
             "95.169.1.190",
@@ -82,7 +94,7 @@ class FallbackProxyGroupTests(unittest.TestCase):
             "vless://",
             "4LLD0OQWTX5LPPS1",
         )
-        files_to_scan = [CONF_PATH, SNAP_PATH] + sorted((ROOT / "clash").glob("*.yaml"))
+        files_to_scan = [CONF_PATH, snap_path] + sorted((ROOT / "clash").glob("*.yaml"))
         for fp in files_to_scan:
             content = fp.read_text(encoding="utf-8")
             for marker in forbidden_markers:

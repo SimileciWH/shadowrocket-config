@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.3)
-# Change: route mail.realtek.com direct before realtek.com CORP-WINDOWS suffix
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.4)
+# Change: route Apple/163 IMAP mail, AutoNavi, and verified CN domestic API/CDN domains direct to eliminate BWG residential code=4 leaks
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -205,6 +205,7 @@ rules:
   # Tencent Cloud direct
   - DOMAIN-SUFFIX,cloud.tencent.com,DIRECT
   - DOMAIN-SUFFIX,tencent-cloud.cn,DIRECT
+  - DOMAIN-SUFFIX,teg.tencent-cloud.net,DIRECT
   - DOMAIN-SUFFIX,tencent.cn,DIRECT
   - DOMAIN-SUFFIX,dnspod.cn,DIRECT
   - DOMAIN-SUFFIX,qcloudimg.tencent-cloud.cn,DIRECT
@@ -220,11 +221,22 @@ rules:
   - DOMAIN-SUFFIX,walmartmobile.cn,DIRECT
   - DOMAIN-SUFFIX,wxgateway.com,DIRECT
   - DOMAIN-SUFFIX,zsxq.com,DIRECT
-  # Meituan / 美团 direct
+  # Meituan / 美团 & domestic CN CDN direct
   - DOMAIN-SUFFIX,meituan.net,DIRECT
   - DOMAIN-SUFFIX,meituan.com,DIRECT
+  - DOMAIN-SUFFIX,tdnsvod1.cn,DIRECT
+  - DOMAIN-SUFFIX,tdnsstic1.cn,DIRECT
   # Amap / 高德地图 direct
   - DOMAIN-SUFFIX,amap.com,DIRECT
+  - DOMAIN-SUFFIX,autonavi.com,DIRECT
+  - DOMAIN-SUFFIX,is.autonavi.com.gds.alibabadns.com,DIRECT
+  # Apple CN / Mail IMAP & verified CN domestic APIs (163, Mail.me, BigModel, ByteDance Frontier, Feelgood)
+  - DOMAIN-SUFFIX,apple.cn,DIRECT
+  - DOMAIN-SUFFIX,mail.me.com,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,feelgood.cn,DIRECT
+  - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+  - DOMAIN-SUFFIX,zijieapi.com,DIRECT
   # Microsoft Windows Update / Delivery Optimization / NCSI (微软系统更新、交付优化与联网探测直连)
   # 彻底杜绝 Windows 11/10 后台交付优化 (do.dsp.mp.microsoft.com) 走海外代理被拒绝 (EOF) 与死循环报错，节省海量代理流量
   - DOMAIN-SUFFIX,mp.microsoft.com,DIRECT

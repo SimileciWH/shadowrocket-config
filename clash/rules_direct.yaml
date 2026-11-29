@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.3)
-# Change: route mail.realtek.com direct before realtek.com CORP-WINDOWS suffix
-# Total entries: 130
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.4)
+# Change: route Apple/163 IMAP mail, AutoNavi, and verified CN domestic API/CDN domains direct to eliminate BWG residential code=4 leaks
+# Total entries: 141
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -107,6 +107,7 @@ payload:
   - DOMAIN,dns.weixin.qq.com.cn
   - DOMAIN-SUFFIX,cloud.tencent.com
   - DOMAIN-SUFFIX,tencent-cloud.cn
+  - DOMAIN-SUFFIX,teg.tencent-cloud.net
   - DOMAIN-SUFFIX,tencent.cn
   - DOMAIN-SUFFIX,dnspod.cn
   - DOMAIN-SUFFIX,qcloudimg.tencent-cloud.cn
@@ -122,7 +123,17 @@ payload:
   - DOMAIN-SUFFIX,zsxq.com
   - DOMAIN-SUFFIX,meituan.net
   - DOMAIN-SUFFIX,meituan.com
+  - DOMAIN-SUFFIX,tdnsvod1.cn
+  - DOMAIN-SUFFIX,tdnsstic1.cn
   - DOMAIN-SUFFIX,amap.com
+  - DOMAIN-SUFFIX,autonavi.com
+  - DOMAIN-SUFFIX,is.autonavi.com.gds.alibabadns.com
+  - DOMAIN-SUFFIX,apple.cn
+  - DOMAIN-SUFFIX,mail.me.com
+  - DOMAIN-SUFFIX,163.com
+  - DOMAIN-SUFFIX,feelgood.cn
+  - DOMAIN-SUFFIX,bigmodel.cn
+  - DOMAIN-SUFFIX,zijieapi.com
   - DOMAIN-SUFFIX,mp.microsoft.com
   - DOMAIN-SUFFIX,windowsupdate.com
   - DOMAIN-SUFFIX,windowsupdate.microsoft.com
