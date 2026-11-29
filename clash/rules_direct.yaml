@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.4)
-# Change: route Apple/163 IMAP mail, AutoNavi, and verified CN domestic API/CDN domains direct to eliminate BWG residential code=4 leaks
-# Total entries: 141
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.5)
+# Change: route dead rtk168-my.sharepoint.com and directly reachable assets.immersivetranslate.cn exact domains direct to eliminate remaining residential code=4 leaks
+# Total entries: 143
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -134,6 +134,8 @@ payload:
   - DOMAIN-SUFFIX,feelgood.cn
   - DOMAIN-SUFFIX,bigmodel.cn
   - DOMAIN-SUFFIX,zijieapi.com
+  - DOMAIN,rtk168-my.sharepoint.com
+  - DOMAIN,assets.immersivetranslate.cn
   - DOMAIN-SUFFIX,mp.microsoft.com
   - DOMAIN-SUFFIX,windowsupdate.com
   - DOMAIN-SUFFIX,windowsupdate.microsoft.com

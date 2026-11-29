@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.4)
-# Change: route Apple/163 IMAP mail, AutoNavi, and verified CN domestic API/CDN domains direct to eliminate BWG residential code=4 leaks
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.5)
+# Change: route dead rtk168-my.sharepoint.com and directly reachable assets.immersivetranslate.cn exact domains direct to eliminate remaining residential code=4 leaks
 # Total entries: 7
 payload:
   - DOMAIN-SUFFIX,realtek.com
