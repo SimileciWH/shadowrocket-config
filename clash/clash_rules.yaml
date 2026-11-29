@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.7)
-# Change: auto leak patrol direct (jpush.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.8)
+# Change: auto leak patrol direct (taobao.com, netease.com)
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -253,6 +253,9 @@ rules:
   - DOMAIN-SUFFIX,msn.cn,DIRECT
   # Auto Leak Patrol 2026-11-29
   - DOMAIN-SUFFIX,jpush.cn,DIRECT
+  # Auto Leak Patrol 2026-11-29
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,netease.com,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.

@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.7)
-# Change: auto leak patrol direct (jpush.cn)
-# Total entries: 144
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.8)
+# Change: auto leak patrol direct (taobao.com, netease.com)
+# Total entries: 146
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -146,4 +146,6 @@ payload:
   - DOMAIN-SUFFIX,s-microsoft.com
   - DOMAIN-SUFFIX,msn.cn
   - DOMAIN-SUFFIX,jpush.cn
+  - DOMAIN-SUFFIX,taobao.com
+  - DOMAIN-SUFFIX,netease.com
   - IP-CIDR,111.231.15.226/32
