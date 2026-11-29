@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Shadowrocket AUTO-CA-RESI fallback proxy group & zero secret leaks."""
+"""Verify Shadowrocket flat PROXY=fallback proxy group & zero secret leaks."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONF_PATH = ROOT / "sr_ai_secure_final.conf"
-SNAP_PATH = ROOT / "versions" / "sr_ai_secure_final_20261129_1.conf"
+SNAP_PATH = ROOT / "versions" / "sr_ai_secure_final_20261129_2.conf"
 
 
 def _parse_proxy_group_lines(text: str) -> dict[str, str]:
@@ -29,18 +29,18 @@ def _parse_proxy_group_lines(text: str) -> dict[str, str]:
 
 
 class FallbackProxyGroupTests(unittest.TestCase):
-    def test_proxy_group_defines_auto_ca_resi_fallback_and_regex(self):
+    def test_proxy_group_defines_flat_proxy_fallback_and_regex(self):
         text = CONF_PATH.read_text(encoding="utf-8")
         groups = _parse_proxy_group_lines(text)
-        self.assertIn("AUTO-CA-RESI", groups)
         self.assertIn("PROXY", groups)
+        self.assertNotIn("AUTO-CA-RESI", groups)
 
-        auto_val = groups["AUTO-CA-RESI"]
-        self.assertTrue(auto_val.startswith("fallback,"))
-        self.assertIn("url=http://www.gstatic.com/generate_204", auto_val)
-        self.assertIn("interval=180", auto_val)
-        self.assertIn("timeout=5", auto_val)
-        m = re.search(r"policy-regex-filter=(.+)$", auto_val)
+        proxy_val = groups["PROXY"]
+        self.assertTrue(proxy_val.startswith("fallback,"))
+        self.assertIn("url=http://www.gstatic.com/generate_204", proxy_val)
+        self.assertIn("interval=180", proxy_val)
+        self.assertIn("timeout=5", proxy_val)
+        m = re.search(r"policy-regex-filter=(.+)$", proxy_val)
         self.assertIsNotNone(m)
         pat_raw = m.group(1)
         if pat_raw.startswith("(?i)"):
@@ -57,22 +57,19 @@ class FallbackProxyGroupTests(unittest.TestCase):
         ):
             self.assertIsNotNone(pat.search(should_match), f"Expected regex to match {should_match}")
 
-        # Must reject direct datacenter nodes, RU node, and corp tunnel
+        # Must reject direct datacenter nodes, US-LA legacy node, RU node, and corp tunnel
         for should_reject in (
             "justg-vps-RU-direct",
             "CORP-WINDOWS",
             "DediOne-LAX-CMIN2-Direct",
             "BWG-VPS-DIRECT",
+            "BWG-US-LA",
         ):
             self.assertIsNone(pat.search(should_reject), f"Expected regex to reject {should_reject}")
 
-        proxy_val = groups["PROXY"]
-        self.assertTrue(proxy_val.startswith("select,AUTO-CA-RESI"))
-        self.assertIn("policy-regex-filter=.*", proxy_val)
-
     def test_snapshot_and_no_private_ips_or_secrets(self):
         text = CONF_PATH.read_text(encoding="utf-8")
-        self.assertIn("# Shadowrocket Config Version: 2026.11.29.1", text)
+        self.assertIn("# Shadowrocket Config Version: 2026.11.29.2", text)
         self.assertTrue(SNAP_PATH.exists())
         self.assertEqual(SNAP_PATH.read_text(encoding="utf-8"), text)
 

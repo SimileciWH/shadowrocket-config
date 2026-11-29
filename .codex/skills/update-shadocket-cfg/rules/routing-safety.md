@@ -50,3 +50,14 @@ DOMAIN-SUFFIX,example.com,PROXY
 
 - 凡涉及网络设定、代理/分流、隧道或依赖网络环境的应用配置，默认必须确保对应电脑 reboot 后可自动恢复，除非用户当轮明确说明无需保证 reboot 恢复。
 - 落地时必须核验四项：1) 配置与凭据已持久化落盘；2) 系统登录/自启项（LaunchAgent/Login Item/System Extension）已就绪；3) 启动脚本对上游代理端口做就绪等待并注入完整代理环境变量；4) 通过真实重启或 `launchctl kickstart` 验证冷启动恢复结果。
+
+## Shadowrocket [Proxy Group] 非嵌套与 UI 入口规则（2026-11-29 实机纠偏）
+
+- **禁止在 Shadowrocket 中做策略组嵌套**：iOS Shadowrocket 对 `[Proxy Group]` 内 `select` 嵌套 `fallback` / `url-test` 子策略组兼容受限；实机验证（2026-11-29 `IMG_7165`）当写成 `PROXY = select,AUTO-CA-RESI,policy-regex-filter=.*` 时，`policy-regex-filter=.*` 会只抓取全局原始服务器节点并丢弃子策略组 `AUTO-CA-RESI`，导致 `PROXY` 退化为静态手动组而无法自动故障转移。若需让所有 `PROXY` 规则自动故障转移，**必须直接将 `PROXY` 定义为扁平 `fallback`（不套娃）**，例如：
+  ```ini
+  [Proxy Group]
+  PROXY = fallback,url=http://www.gstatic.com/generate_204,interval=180,timeout=5,policy-regex-filter=(?i)(BWG.*CALIFORNIA|DediOne.*CA-Resi)
+  ```
+- **准确区分 iOS Shadowrocket UI 入口与开关建议**：
+  - 策略组（`[Proxy Group]`）不在 **首页 → 全局路由**（这里仅切换 `配置 / 代理 / 直连 / 场景` 与本地文件夹），而在 **首页「本地节点」右上方「分叉路标」图标** 或 **底部「配置」→ 当前配置文件 `ⓘ` → 代理分组**；给用户指引时必须写明准确入口，不可把两者混为一谈。
+  - 若要让 `fallback` 策略组严格按列表顺序稳定运行，须提示保持 **全局路由选「配置」**，且关闭 **「全局路由 → 启用回退」** 以及分组内部的 **「根据 Ping 排序」** 和 **「测试并选择最快的服务器」**（否则会被延迟排序打乱主备优先级或随机切往直出节点）。
