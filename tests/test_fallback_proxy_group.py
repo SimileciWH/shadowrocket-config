@@ -69,6 +69,7 @@ class FallbackProxyGroupTests(unittest.TestCase):
         for should_reject in (
             "justg-vps-RU-direct",
             "CORP-WINDOWS",
+            "HOME-MACMINI",
             "DediOne-LAX-CMIN2-Direct",
             "BWG-VPS-DIRECT",
             "BWG-US-LA",
@@ -140,6 +141,22 @@ class FallbackProxyGroupTests(unittest.TestCase):
 
         client_tpl = (ROOT / "clash" / "client_merge_template.yaml").read_text(encoding="utf-8")
         self.assertNotIn("mail.realtek.com", client_tpl)
+
+    def test_home_macmini_routing_and_clash_direct_fallback(self):
+        text = CONF_PATH.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        self.assertIn("DOMAIN,mm.smilion.fyi,HOME-MACMINI", lines)
+        self.assertNotIn("DOMAIN,mm.smilion.fyi,DIRECT", lines)
+
+        real_ip = next(line for line in lines if line.startswith("always-real-ip ="))
+        real_ip_entries = [item.strip() for item in real_ip.split("=", 1)[1].split(",")]
+        skip_proxy = next(line for line in lines if line.startswith("skip-proxy ="))
+        skip_proxy_entries = [item.strip() for item in skip_proxy.split("=", 1)[1].split(",")]
+        self.assertNotIn("mm.smilion.fyi", real_ip_entries)
+        self.assertNotIn("mm.smilion.fyi", skip_proxy_entries)
+
+        clash_direct = (ROOT / "clash" / "rules_direct.yaml").read_text(encoding="utf-8").splitlines()
+        self.assertIn("  - DOMAIN,mm.smilion.fyi", clash_direct)
 
 
 if __name__ == "__main__":

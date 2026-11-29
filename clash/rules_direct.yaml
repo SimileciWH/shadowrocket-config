@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.5)
-# Change: route dead rtk168-my.sharepoint.com and directly reachable assets.immersivetranslate.cn exact domains direct to eliminate remaining residential code=4 leaks
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.6)
+# Change: route mm.smilion.fyi via HOME-MACMINI (Shanghai VPS -> Tailnet -> Mac mini) for zero-Tailscale Shadowrocket access
 # Total entries: 143
 payload:
   - DOMAIN,ezgo.realsil.com.cn
