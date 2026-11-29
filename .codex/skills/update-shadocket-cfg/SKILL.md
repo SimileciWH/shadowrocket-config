@@ -25,6 +25,7 @@ description: 当用户在 shadowrocket-config 仓库中要求处理 Shadowrocket
 - 需要最终汇报格式时加载 [report-template.md](templates/report-template.md)。
 - 默认只改 GitHub raw 配置链路；除非用户明确要求，不直接改 Shadowrocket 运行态 DB。
 - **Reboot 自动恢复要求（2026-11-22 确认）**：凡涉及网络设定、代理/分流、隧道或依赖代理启动的应用配置，默认必须确保对应电脑 reboot 后可自动恢复（含持久配置、自启/代理就绪等待与核验），除非用户当轮特别说明无需保证 reboot 恢复。
+- **国内云 `:443` Reality SNI 红线（2026-11-29 实证）**：凡涉及国内云 `:443` 中转或 `HOME-MACMINI` 节点 SNI，严禁选用未完成国内 ICP 备案的境外域名（如 `www.icloud.com`，会触发边缘伪造 RST），须选用国内已备案且支持 `TLS 1.3 + X25519 + h2` 的域名并经外部公网 `>= 20` 次独立新连接核验，详见 [routing-safety.md](rules/routing-safety.md)。
 
 ## 3. 不要做什么
 
