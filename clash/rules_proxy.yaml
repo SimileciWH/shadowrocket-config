@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.6)
-# Change: route mm.smilion.fyi via HOME-MACMINI (Shanghai VPS -> Tailnet -> Mac mini) for zero-Tailscale Shadowrocket access
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.7)
+# Change: auto leak patrol direct (jpush.cn)
 # Total entries: 13
 payload:
   - DOMAIN,login.tailscale.com
