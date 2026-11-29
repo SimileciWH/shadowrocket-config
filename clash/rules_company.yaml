@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.2)
-# Change: make PROXY directly a non-nested fallback group for Shadowrocket compatibility
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.3)
+# Change: route mail.realtek.com direct before realtek.com CORP-WINDOWS suffix
 # Total entries: 7
 payload:
   - DOMAIN-SUFFIX,realtek.com

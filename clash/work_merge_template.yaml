@@ -61,6 +61,8 @@ prepend-rules:
   - DOMAIN-KEYWORD,weixin,DIRECT
   - DOMAIN-KEYWORD,wechat,DIRECT
   - DOMAIN-KEYWORD,qpic,DIRECT
+  # Public Realtek OWA webmail direct before company suffix rule-set
+  - DOMAIN,mail.realtek.com,DIRECT
   - RULE-SET,sr-company,CORP-WINDOWS
   - RULE-SET,sr-proxy,节点选择
   - RULE-SET,sr-direct,DIRECT
@@ -102,6 +104,7 @@ dns:
     - "+.myqcloud.com"
     - "+.msftncsi.com"
     - "+.msftconnecttest.com"
+    - "mail.realtek.com"
     - "www.iesdouyin.com.bytedns1.com"
     - "www.iesdouyin.com.w.kunluncan.com"
     - "www.iesdouyin.com.queniuum.com"

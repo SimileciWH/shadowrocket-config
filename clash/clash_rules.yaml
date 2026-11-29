@@ -1,11 +1,12 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.2)
-# Change: make PROXY directly a non-nested fallback group for Shadowrocket compatibility
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.3)
+# Change: route mail.realtek.com direct before realtek.com CORP-WINDOWS suffix
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
-  # The VPN portal must use the Mac local network before the company suffix rules.
+  # The VPN portal and public webmail must use the local network before the company suffix rules.
   - DOMAIN,ezgo.realsil.com.cn,DIRECT
+  - DOMAIN,mail.realtek.com,DIRECT
   - DOMAIN-SUFFIX,realtek.com,CORP-WINDOWS
   - DOMAIN-SUFFIX,realsil.com.cn,CORP-WINDOWS
   - DOMAIN-SUFFIX,rtkbf.com,CORP-WINDOWS

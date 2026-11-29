@@ -305,6 +305,8 @@ def main():
             f.write("  - DOMAIN-KEYWORD,weixin,DIRECT\n")
             f.write("  - DOMAIN-KEYWORD,wechat,DIRECT\n")
             f.write("  - DOMAIN-KEYWORD,qpic,DIRECT\n")
+            f.write("  # Public Realtek OWA webmail direct before company suffix rule-set\n")
+            f.write("  - DOMAIN,mail.realtek.com,DIRECT\n")
             f.write("  - RULE-SET,sr-company,CORP-WINDOWS\n")
             f.write("  - RULE-SET,sr-proxy,节点选择\n")
             f.write("  - RULE-SET,sr-direct,DIRECT\n")
@@ -345,6 +347,7 @@ def main():
             f.write('    - "+.myqcloud.com"\n')
             f.write('    - "+.msftncsi.com"\n')
             f.write('    - "+.msftconnecttest.com"\n')
+            f.write('    - "mail.realtek.com"\n')
             for domain in DOUYIN_REAL_IP_DOMAINS + XIAOHONGSHU_REAL_IP_DOMAINS:
                 f.write(f'    - "{domain}"\n')
 

@@ -9,7 +9,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONF_PATH = ROOT / "sr_ai_secure_final.conf"
-SNAP_PATH = ROOT / "versions" / "sr_ai_secure_final_20261129_2.conf"
+SNAP_PATH = ROOT / "versions" / "sr_ai_secure_final_20261129_3.conf"
 
 
 def _parse_proxy_group_lines(text: str) -> dict[str, str]:
@@ -69,7 +69,7 @@ class FallbackProxyGroupTests(unittest.TestCase):
 
     def test_snapshot_and_no_private_ips_or_secrets(self):
         text = CONF_PATH.read_text(encoding="utf-8")
-        self.assertIn("# Shadowrocket Config Version: 2026.11.29.2", text)
+        self.assertIn("# Shadowrocket Config Version: 2026.11.29.3", text)
         self.assertTrue(SNAP_PATH.exists())
         self.assertEqual(SNAP_PATH.read_text(encoding="utf-8"), text)
 
@@ -87,6 +87,47 @@ class FallbackProxyGroupTests(unittest.TestCase):
             content = fp.read_text(encoding="utf-8")
             for marker in forbidden_markers:
                 self.assertNotIn(marker.lower(), content.lower(), f"Forbidden marker {marker} in {fp.name}")
+
+    def test_mail_realtek_direct_precedes_corp_without_widening(self):
+        text = CONF_PATH.read_text(encoding="utf-8")
+        lines = text.splitlines()
+
+        mail_idx = lines.index("DOMAIN,mail.realtek.com,DIRECT")
+        corp_idx = lines.index("DOMAIN-SUFFIX,realtek.com,CORP-WINDOWS")
+        self.assertLess(mail_idx, corp_idx)
+
+        real_ip = next(line for line in lines if line.startswith("always-real-ip ="))
+        real_ip_entries = [item.strip() for item in real_ip.split("=", 1)[1].split(",")]
+        skip_proxy = next(line for line in lines if line.startswith("skip-proxy ="))
+        skip_proxy_entries = [item.strip() for item in skip_proxy.split("=", 1)[1].split(",")]
+
+        for entries in (real_ip_entries, skip_proxy_entries):
+            self.assertIn("mail.realtek.com", entries)
+            self.assertNotIn("realtek.com", entries)
+            self.assertNotIn("*.realtek.com", entries)
+
+        for ai_domain in ("claude.ai", "claude.com", "anthropic.com", "claudeusercontent.com"):
+            self.assertIn(f"DOMAIN-SUFFIX,{ai_domain},PROXY", lines)
+            self.assertNotIn(ai_domain, skip_proxy_entries)
+            self.assertNotIn(f"*.{ai_domain}", skip_proxy_entries)
+
+        clash_rules = (ROOT / "clash" / "clash_rules.yaml").read_text(encoding="utf-8").splitlines()
+        self.assertLess(
+            clash_rules.index("  - DOMAIN,mail.realtek.com,DIRECT"),
+            clash_rules.index("  - DOMAIN-SUFFIX,realtek.com,CORP-WINDOWS"),
+        )
+
+        for name in ("work_merge_template.yaml", "clash_merge_template.yaml"):
+            content = (ROOT / "clash" / name).read_text(encoding="utf-8")
+            tpl_lines = content.splitlines()
+            self.assertLess(
+                tpl_lines.index("  - DOMAIN,mail.realtek.com,DIRECT"),
+                tpl_lines.index("  - RULE-SET,sr-company,CORP-WINDOWS"),
+            )
+            self.assertIn('    - "mail.realtek.com"', tpl_lines)
+
+        client_tpl = (ROOT / "clash" / "client_merge_template.yaml").read_text(encoding="utf-8")
+        self.assertNotIn("mail.realtek.com", client_tpl)
 
 
 if __name__ == "__main__":

@@ -711,6 +711,8 @@ proxies:
   - DOMAIN-SUFFIX,msftncsi.com,DIRECT
   - DOMAIN-SUFFIX,windows.com,DIRECT
   - DOMAIN-SUFFIX,s-microsoft.com,DIRECT
+  # Public Realtek OWA webmail direct before company suffix rule-set
+  - DOMAIN,mail.realtek.com,DIRECT
   - RULE-SET,sr-company,CORP-WINDOWS
   - RULE-SET,sr-proxy,{main_group}
   - RULE-SET,sr-direct,DIRECT
@@ -777,6 +779,7 @@ dns:
     - "+.dscache.tencent-cloud.cn"
     - "+.msftncsi.com"
     - "+.msftconnecttest.com"
+    - "mail.realtek.com"
     - "+.mp.microsoft.com"
     - "+.windowsupdate.com"
     - "+.update.microsoft.com"

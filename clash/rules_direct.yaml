@@ -1,9 +1,10 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.2)
-# Change: make PROXY directly a non-nested fallback group for Shadowrocket compatibility
-# Total entries: 129
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.3)
+# Change: route mail.realtek.com direct before realtek.com CORP-WINDOWS suffix
+# Total entries: 130
 payload:
   - DOMAIN,ezgo.realsil.com.cn
+  - DOMAIN,mail.realtek.com
   - IP-CIDR,127.0.0.0/8,no-resolve
   - IP-CIDR,10.0.0.0/8,no-resolve
   - IP-CIDR,172.16.0.0/12,no-resolve
