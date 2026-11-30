@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.3)
-# Change: auto leak patrol direct (logitechg.com.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.4)
+# Change: auto leak patrol direct (zol.com.cn)
 # Total entries: 13
 payload:
   - DOMAIN,login.tailscale.com

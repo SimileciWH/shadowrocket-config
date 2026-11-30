@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.3)
-# Change: auto leak patrol direct (logitechg.com.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.4)
+# Change: auto leak patrol direct (zol.com.cn)
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -264,6 +264,8 @@ rules:
   - DOMAIN-SUFFIX,qchannel03.cn,DIRECT
   # Auto Leak Patrol 2026-11-30
   - DOMAIN-SUFFIX,logitechg.com.cn,DIRECT
+  # Auto Leak Patrol 2026-11-30
+  - DOMAIN-SUFFIX,zol.com.cn,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.
