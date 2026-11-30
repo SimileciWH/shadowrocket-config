@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.29.8)
-# Change: auto leak patrol direct (taobao.com, netease.com)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.1)
+# Change: auto leak patrol direct (189.cn, alipay.com.cn, qchannel01.cn, qchannel03.cn)
 # Total entries: 7
 payload:
   - DOMAIN-SUFFIX,realtek.com
