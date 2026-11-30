@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.2)
-# Change: route company internal host 172.26.75.26/32 via CORP-WINDOWS
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.3)
+# Change: auto leak patrol direct (logitechg.com.cn)
 # Total entries: 8
 payload:
   - DOMAIN-SUFFIX,realtek.com
