@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.1)
-# Change: auto leak patrol direct (189.cn, alipay.com.cn, qchannel01.cn, qchannel03.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.11.30.2)
+# Change: route company internal host 172.26.75.26/32 via CORP-WINDOWS
 # Total entries: 13
 payload:
   - DOMAIN,login.tailscale.com

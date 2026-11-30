@@ -158,6 +158,46 @@ class FallbackProxyGroupTests(unittest.TestCase):
         clash_direct = (ROOT / "clash" / "rules_direct.yaml").read_text(encoding="utf-8").splitlines()
         self.assertIn("  - DOMAIN,mm.smilion.fyi", clash_direct)
 
+    def test_company_host_172_26_75_26_routes_corp_windows_before_lan_direct(self):
+        text = CONF_PATH.read_text(encoding="utf-8")
+        lines = text.splitlines()
+
+        corp_idx = lines.index("IP-CIDR,172.26.75.26/32,CORP-WINDOWS,no-resolve")
+        lan_idx = lines.index("IP-CIDR,172.16.0.0/12,DIRECT,no-resolve")
+        self.assertLess(corp_idx, lan_idx)
+
+        skip_proxy = next(line for line in lines if line.startswith("skip-proxy ="))
+        skip_proxy_entries = [item.strip() for item in skip_proxy.split("=", 1)[1].split(",")]
+        bypass_tun = next(line for line in lines if line.startswith("bypass-tun ="))
+        bypass_tun_entries = [item.strip() for item in bypass_tun.split("=", 1)[1].split(",")]
+
+        for entries in (skip_proxy_entries, bypass_tun_entries):
+            for forbidden in ("172.26.75.26", "172.26.75.26/32", "172.16.0.0/12"):
+                self.assertNotIn(forbidden, entries)
+
+        clash_company = (ROOT / "clash" / "rules_company.yaml").read_text(encoding="utf-8").splitlines()
+        self.assertIn("  - IP-CIDR,172.26.75.26/32,no-resolve", clash_company)
+
+        clash_rules = (ROOT / "clash" / "clash_rules.yaml").read_text(encoding="utf-8").splitlines()
+        self.assertLess(
+            clash_rules.index("  - IP-CIDR,172.26.75.26/32,CORP-WINDOWS,no-resolve"),
+            clash_rules.index("  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve"),
+        )
+
+        for name in ("rules_direct.yaml", "rules_proxy.yaml"):
+            non_comment_lines = [
+                line for line in (ROOT / "clash" / name).read_text(encoding="utf-8").splitlines()
+                if line.strip() and not line.lstrip().startswith("#")
+            ]
+            self.assertNotIn(
+                "172.26.75.26",
+                "\n".join(non_comment_lines),
+                f"172.26.75.26 rule should not appear in {name}",
+            )
+
+        client_tpl = (ROOT / "clash" / "client_merge_template.yaml").read_text(encoding="utf-8")
+        self.assertNotIn("172.26.75.26", client_tpl)
+
 
 if __name__ == "__main__":
     unittest.main()
