@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.01.2)
-# Change: auto leak patrol direct (zol-img.com.cn, autoimg.cn)
-# Total entries: 156
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.1)
+# Change: auto leak patrol direct (ydycdn.cn, ugsdk.cn, wtturl.cn, byteimg.com)
+# Total entries: 160
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -158,4 +158,8 @@ payload:
   - DOMAIN-SUFFIX,bytegecko.com
   - DOMAIN-SUFFIX,zol-img.com.cn
   - DOMAIN-SUFFIX,autoimg.cn
+  - DOMAIN-SUFFIX,ydycdn.cn
+  - DOMAIN-SUFFIX,ugsdk.cn
+  - DOMAIN-SUFFIX,wtturl.cn
+  - DOMAIN-SUFFIX,byteimg.com
   - IP-CIDR,111.231.15.226/32

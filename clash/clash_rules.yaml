@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.01.2)
-# Change: auto leak patrol direct (zol-img.com.cn, autoimg.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.1)
+# Change: auto leak patrol direct (ydycdn.cn, ugsdk.cn, wtturl.cn, byteimg.com)
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -272,6 +272,11 @@ rules:
   # Auto Leak Patrol 2026-12-01
   - DOMAIN-SUFFIX,zol-img.com.cn,DIRECT
   - DOMAIN-SUFFIX,autoimg.cn,DIRECT
+  # Auto Leak Patrol 2026-12-02
+  - DOMAIN-SUFFIX,ydycdn.cn,DIRECT
+  - DOMAIN-SUFFIX,ugsdk.cn,DIRECT
+  - DOMAIN-SUFFIX,wtturl.cn,DIRECT
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.
