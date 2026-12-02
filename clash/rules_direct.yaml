@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.3)
-# Change: auto leak patrol direct (reachmax.cn)
-# Total entries: 163
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.4)
+# Change: route Tencent Meeting (WeMeet/QCloud), Microsoft Teams (domains + media CIDRs), and GEOIP CN direct
+# Total entries: 183
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -116,6 +116,12 @@ payload:
   - DOMAIN-SUFFIX,dscache.tencent-cloud.cn
   - DOMAIN-SUFFIX,cdn-go.cn
   - DOMAIN-SUFFIX,tencentcos.cn
+  - DOMAIN-SUFFIX,qcloud.com
+  - DOMAIN-SUFFIX,tencent-cloud.com
+  - DOMAIN-SUFFIX,tencent-cloud.net
+  - DOMAIN-SUFFIX,voovmeeting.com
+  - DOMAIN-SUFFIX,tencentyun.com
+  - DOMAIN-SUFFIX,qcloudtrtc.com
   - DOMAIN-SUFFIX,cmecloud.cn
   - DOMAIN-SUFFIX,digicert.cn
   - DOMAIN-SUFFIX,walmartmobile.cn
@@ -145,6 +151,20 @@ payload:
   - DOMAIN-SUFFIX,windows.com
   - DOMAIN-SUFFIX,s-microsoft.com
   - DOMAIN-SUFFIX,msn.cn
+  - DOMAIN-SUFFIX,teams.microsoft.com
+  - DOMAIN-SUFFIX,teams.cloud.microsoft
+  - DOMAIN-SUFFIX,teams.live.com
+  - DOMAIN-SUFFIX,skype.com
+  - DOMAIN-SUFFIX,lync.com
+  - DOMAIN-SUFFIX,sfbassets.com
+  - DOMAIN-SUFFIX,teams.cdn.office.net
+  - DOMAIN-SUFFIX,teams.cdn.live.net
+  - DOMAIN-SUFFIX,static.microsoft
+  - DOMAIN,graph.microsoft.com
+  - DOMAIN,login.microsoftonline.com
+  - IP-CIDR,52.112.0.0/14,no-resolve
+  - IP-CIDR,52.120.0.0/14,no-resolve
+  - IP-CIDR,13.107.64.0/18,no-resolve
   - DOMAIN-SUFFIX,jpush.cn
   - DOMAIN-SUFFIX,taobao.com
   - DOMAIN-SUFFIX,netease.com

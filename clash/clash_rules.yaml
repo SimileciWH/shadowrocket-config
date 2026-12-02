@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.3)
-# Change: auto leak patrol direct (reachmax.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.4)
+# Change: route Tencent Meeting (WeMeet/QCloud), Microsoft Teams (domains + media CIDRs), and GEOIP CN direct
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -215,6 +215,13 @@ rules:
   - DOMAIN-SUFFIX,dscache.tencent-cloud.cn,DIRECT
   - DOMAIN-SUFFIX,cdn-go.cn,DIRECT
   - DOMAIN-SUFFIX,tencentcos.cn,DIRECT
+  # Tencent Meeting / WeMeet direct (IM signaling, room dispatch, media)
+  - DOMAIN-SUFFIX,qcloud.com,DIRECT
+  - DOMAIN-SUFFIX,tencent-cloud.com,DIRECT
+  - DOMAIN-SUFFIX,tencent-cloud.net,DIRECT
+  - DOMAIN-SUFFIX,voovmeeting.com,DIRECT
+  - DOMAIN-SUFFIX,tencentyun.com,DIRECT
+  - DOMAIN-SUFFIX,qcloudtrtc.com,DIRECT
   # China Mobile Cloud / 移动云 direct
   - DOMAIN-SUFFIX,cmecloud.cn,DIRECT
   # Domestic OCSP/CRL & apps direct (DigiCert CN, Walmart CN, WeChat Gateway, ZSXQ)
@@ -252,6 +259,21 @@ rules:
   - DOMAIN-SUFFIX,windows.com,DIRECT
   - DOMAIN-SUFFIX,s-microsoft.com,DIRECT
   - DOMAIN-SUFFIX,msn.cn,DIRECT
+  # Microsoft Teams direct (signaling, web/desktop assets, auth/graph, real-time UDP/TCP media)
+  - DOMAIN-SUFFIX,teams.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,teams.cloud.microsoft,DIRECT
+  - DOMAIN-SUFFIX,teams.live.com,DIRECT
+  - DOMAIN-SUFFIX,skype.com,DIRECT
+  - DOMAIN-SUFFIX,lync.com,DIRECT
+  - DOMAIN-SUFFIX,sfbassets.com,DIRECT
+  - DOMAIN-SUFFIX,teams.cdn.office.net,DIRECT
+  - DOMAIN-SUFFIX,teams.cdn.live.net,DIRECT
+  - DOMAIN-SUFFIX,static.microsoft,DIRECT
+  - DOMAIN,graph.microsoft.com,DIRECT
+  - DOMAIN,login.microsoftonline.com,DIRECT
+  - IP-CIDR,52.112.0.0/14,DIRECT,no-resolve
+  - IP-CIDR,52.120.0.0/14,DIRECT,no-resolve
+  - IP-CIDR,13.107.64.0/18,DIRECT,no-resolve
   # Auto Leak Patrol 2026-11-29
   - DOMAIN-SUFFIX,jpush.cn,DIRECT
   # Auto Leak Patrol 2026-11-29
@@ -286,5 +308,7 @@ rules:
   - IP-CIDR,111.231.15.226/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.
   - GEOIP,RU,justg-vps-RU-direct
+  # China-hosted IP fallback (prevents raw-IP domestic media like Tencent Meeting from hitting US VPS or UDP/QUIC REJECT)
+  - GEOIP,CN,DIRECT
   # Default
   - MATCH,节点选择

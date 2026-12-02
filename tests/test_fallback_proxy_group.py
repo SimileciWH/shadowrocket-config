@@ -198,6 +198,51 @@ class FallbackProxyGroupTests(unittest.TestCase):
         client_tpl = (ROOT / "clash" / "client_merge_template.yaml").read_text(encoding="utf-8")
         self.assertNotIn("172.26.75.26", client_tpl)
 
+    def test_meeting_tencent_and_teams_direct_and_geoip_cn_fallback(self):
+        text = CONF_PATH.read_text(encoding="utf-8")
+        lines = text.splitlines()
+
+        real_ip = next(line for line in lines if line.startswith("always-real-ip ="))
+        real_ip_entries = [item.strip() for item in real_ip.split("=", 1)[1].split(",")]
+        skip_proxy = next(line for line in lines if line.startswith("skip-proxy ="))
+        skip_proxy_entries = [item.strip() for item in skip_proxy.split("=", 1)[1].split(",")]
+        bypass_tun = next(line for line in lines if line.startswith("bypass-tun ="))
+        bypass_tun_entries = [item.strip() for item in bypass_tun.split("=", 1)[1].split(",")]
+
+        for suffix in (
+            "qcloud.com",
+            "tencent-cloud.net",
+            "voovmeeting.com",
+            "teams.microsoft.com",
+            "teams.cloud.microsoft",
+            "skype.com",
+        ):
+            self.assertIn(f"DOMAIN-SUFFIX,{suffix},DIRECT", lines)
+            self.assertIn(suffix, real_ip_entries)
+            self.assertIn(suffix, skip_proxy_entries)
+
+        for cidr in ("52.112.0.0/14", "52.120.0.0/14", "13.107.64.0/18"):
+            self.assertIn(f"IP-CIDR,{cidr},DIRECT,no-resolve", lines)
+            self.assertIn(cidr, skip_proxy_entries)
+            self.assertIn(cidr, bypass_tun_entries)
+
+        ru_idx = lines.index("GEOIP,RU,justg-vps-RU-direct")
+        cn_idx = lines.index("GEOIP,CN,DIRECT")
+        final_idx = lines.index("FINAL,PROXY")
+        self.assertLess(ru_idx, cn_idx)
+        self.assertLess(cn_idx, final_idx)
+
+        clash_direct = (ROOT / "clash" / "rules_direct.yaml").read_text(encoding="utf-8").splitlines()
+        self.assertFalse(
+            any(line.strip().startswith("- GEOIP,") for line in clash_direct),
+            "GEOIP rules must not be emitted into rules_direct.yaml classical payload",
+        )
+
+        for ai_domain in ("claude.ai", "claude.com", "anthropic.com", "claudeusercontent.com"):
+            self.assertIn(f"DOMAIN-SUFFIX,{ai_domain},PROXY", lines)
+            self.assertNotIn(ai_domain, skip_proxy_entries)
+            self.assertNotIn(f"*.{ai_domain}", skip_proxy_entries)
+
 
 if __name__ == "__main__":
     unittest.main()

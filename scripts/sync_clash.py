@@ -102,7 +102,8 @@ def main():
 
             # Categorize into classical payloads
             if target == "DIRECT":
-                direct_payload.append(payload_entry)
+                if rule_type.upper() != "GEOIP":
+                    direct_payload.append(payload_entry)
             elif target == "PROXY":
                 proxy_payload.append(payload_entry)
             elif target == "CORP-WINDOWS":
@@ -238,7 +239,17 @@ def main():
         f.write('    - "+.wechatos.net"\n')
         f.write('    - "+.tencent-cloud.net"\n')
         f.write('    - "+.tencent-cloud.cn"\n')
+        f.write('    - "+.tencent-cloud.com"\n')
+        f.write('    - "+.tencent-cloud.net"\n')
         f.write('    - "+.myqcloud.com"\n')
+        f.write('    - "+.qcloud.com"\n')
+        f.write('    - "+.voovmeeting.com"\n')
+        f.write('    - "+.tencentyun.com"\n')
+        f.write('    - "+.teams.microsoft.com"\n')
+        f.write('    - "+.teams.cloud.microsoft"\n')
+        f.write('    - "+.teams.live.com"\n')
+        f.write('    - "+.skype.com"\n')
+        f.write('    - "+.lync.com"\n')
         f.write('    - "+.msftncsi.com"\n')
         f.write('    - "+.msftconnecttest.com"\n')
         for domain in DOUYIN_REAL_IP_DOMAINS + XIAOHONGSHU_REAL_IP_DOMAINS:
@@ -344,7 +355,17 @@ def main():
             f.write('    - "+.wechatos.net"\n')
             f.write('    - "+.tencent-cloud.net"\n')
             f.write('    - "+.tencent-cloud.cn"\n')
+            f.write('    - "+.tencent-cloud.com"\n')
+            f.write('    - "+.tencent-cloud.net"\n')
             f.write('    - "+.myqcloud.com"\n')
+            f.write('    - "+.qcloud.com"\n')
+            f.write('    - "+.voovmeeting.com"\n')
+            f.write('    - "+.tencentyun.com"\n')
+            f.write('    - "+.teams.microsoft.com"\n')
+            f.write('    - "+.teams.cloud.microsoft"\n')
+            f.write('    - "+.teams.live.com"\n')
+            f.write('    - "+.skype.com"\n')
+            f.write('    - "+.lync.com"\n')
             f.write('    - "+.msftncsi.com"\n')
             f.write('    - "+.msftconnecttest.com"\n')
             f.write('    - "mail.realtek.com"\n')
