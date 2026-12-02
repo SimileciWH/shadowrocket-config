@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.2)
-# Change: auto leak patrol direct (amazonaws.com.cn, xhslink.cn)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.3)
+# Change: auto leak patrol direct (reachmax.cn)
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -280,6 +280,8 @@ rules:
   # Auto Leak Patrol 2026-12-02
   - DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT
   - DOMAIN-SUFFIX,xhslink.cn,DIRECT
+  # Auto Leak Patrol 2026-12-02
+  - DOMAIN-SUFFIX,reachmax.cn,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.
