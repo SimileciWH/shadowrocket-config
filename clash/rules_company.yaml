@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.4)
-# Change: route Tencent Meeting (WeMeet/QCloud), Microsoft Teams (domains + media CIDRs), and GEOIP CN direct
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.09.1)
+# Change: auto leak patrol direct (umeng.com)
 # Total entries: 8
 payload:
   - DOMAIN-SUFFIX,realtek.com

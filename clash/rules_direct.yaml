@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.02.4)
-# Change: route Tencent Meeting (WeMeet/QCloud), Microsoft Teams (domains + media CIDRs), and GEOIP CN direct
-# Total entries: 183
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.09.1)
+# Change: auto leak patrol direct (umeng.com)
+# Total entries: 184
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -185,4 +185,5 @@ payload:
   - DOMAIN-SUFFIX,amazonaws.com.cn
   - DOMAIN-SUFFIX,xhslink.cn
   - DOMAIN-SUFFIX,reachmax.cn
+  - DOMAIN-SUFFIX,umeng.com
   - IP-CIDR,111.231.15.226/32
