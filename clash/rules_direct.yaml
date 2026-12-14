@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.09.1)
-# Change: auto leak patrol direct (umeng.com)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
+# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
 # Total entries: 184
 payload:
   - DOMAIN,ezgo.realsil.com.cn

@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.09.1)
-# Change: auto leak patrol direct (umeng.com)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
+# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -16,6 +16,8 @@ rules:
   - IP-CIDR,172.26.75.27/32,CORP-WINDOWS,no-resolve
   # Verified on both work Windows hosts; do not expand to all RFC1918 ranges.
   - IP-CIDR,172.29.216.0/24,CORP-WINDOWS,no-resolve
+  - IP-CIDR,172.29.214.0/24,CORP-WINDOWS,no-resolve
+  - IP-CIDR,172.29.220.0/24,CORP-WINDOWS,no-resolve
   # Local / LAN / Mac mini / VNC
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve

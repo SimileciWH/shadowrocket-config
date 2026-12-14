@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.09.1)
-# Change: auto leak patrol direct (umeng.com)
-# Total entries: 8
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
+# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
+# Total entries: 10
 payload:
   - DOMAIN-SUFFIX,realtek.com
   - DOMAIN-SUFFIX,realsil.com.cn
@@ -11,3 +11,5 @@ payload:
   - IP-CIDR,172.26.75.26/32,no-resolve
   - IP-CIDR,172.26.75.27/32,no-resolve
   - IP-CIDR,172.29.216.0/24,no-resolve
+  - IP-CIDR,172.29.214.0/24,no-resolve
+  - IP-CIDR,172.29.220.0/24,no-resolve
