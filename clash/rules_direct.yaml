@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.1)
-# Change: bypass fake-IP and route Tailscale MagicDNS (*.ts.net) direct for private Tailnet HTTPS access
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.2)
+# Change: add [Host] mappings for Tailscale MagicDNS (*.ts.net) nodes because MBP CorpDNS=false and public DNS lacks ts.net records
 # Total entries: 185
 payload:
   - DOMAIN,ezgo.realsil.com.cn
