@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
-# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
-# Total entries: 184
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.1)
+# Change: bypass fake-IP and route Tailscale MagicDNS (*.ts.net) direct for private Tailnet HTTPS access
+# Total entries: 185
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -16,6 +16,7 @@ payload:
   - DOMAIN-SUFFIX,arpa
   - DOMAIN-SUFFIX,tailscale.com
   - DOMAIN-SUFFIX,tailscale.io
+  - DOMAIN-SUFFIX,ts.net
   - IP-CIDR,111.231.15.226/32,no-resolve
   - DOMAIN,mm.smilion.fyi
   - IP-CIDR,223.5.5.5/32,no-resolve

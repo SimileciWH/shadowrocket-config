@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
-# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.1)
+# Change: bypass fake-IP and route Tailscale MagicDNS (*.ts.net) direct for private Tailnet HTTPS access
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -32,6 +32,7 @@ rules:
   - DOMAIN,login.tailscale.com,节点选择
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,tailscale.io,DIRECT
+  - DOMAIN-SUFFIX,ts.net,DIRECT
   - IP-CIDR,111.231.15.226/32,DIRECT,no-resolve
   # Mac mini private web tools & HTML share via Shanghai VPS -> Tailnet (dual-channel with 100.111.115.113 Tailscale direct)
   - DOMAIN,mm.smilion.fyi,HOME-MACMINI

@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.14.1)
-# Change: route company OA wired 172.29.214.0/24 and Hefei LAB 172.29.220.0/24 via CORP-WINDOWS
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.1)
+# Change: bypass fake-IP and route Tailscale MagicDNS (*.ts.net) direct for private Tailnet HTTPS access
 # Total entries: 13
 payload:
   - DOMAIN,login.tailscale.com
