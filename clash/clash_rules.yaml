@@ -1,5 +1,5 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.2)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.3)
 # Change: add [Host] mappings for Tailscale MagicDNS (*.ts.net) nodes because MBP CorpDNS=false and public DNS lacks ts.net records
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
@@ -316,3 +316,4 @@ rules:
   # China-hosted IP fallback (prevents raw-IP domestic media like Tencent Meeting from hitting US VPS or UDP/QUIC REJECT)
   - GEOIP,CN,DIRECT
   # Default
+  - MATCH,节点选择

@@ -1,5 +1,5 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.2)
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.3)
 # Change: add [Host] mappings for Tailscale MagicDNS (*.ts.net) nodes because MBP CorpDNS=false and public DNS lacks ts.net records
 # Total entries: 10
 payload:
