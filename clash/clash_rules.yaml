@@ -30,10 +30,12 @@ rules:
   - DOMAIN-SUFFIX,arpa,DIRECT
   # Tailscale Web Admin / Login via PROXY; Control Plane & Private DERP Relay (Tencent Cloud Shanghai) DIRECT
   - DOMAIN,login.tailscale.com,节点选择
+  - DOMAIN,console.tailscale.com,节点选择
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,tailscale.io,DIRECT
   - DOMAIN-SUFFIX,ts.net,DIRECT
   - IP-CIDR,111.231.15.226/32,DIRECT,no-resolve
+  - IP-CIDR,119.45.119.171/32,DIRECT,no-resolve
   # Mac mini private web tools & HTML share via Shanghai VPS -> Tailnet (dual-channel with 100.111.115.113 Tailscale direct)
   - DOMAIN,mm.smilion.fyi,HOME-MACMINI
   # Domestic Public DNS & DoH Direct
@@ -311,6 +313,7 @@ rules:
   - DOMAIN-SUFFIX,umeng.com,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
+  - IP-CIDR,119.45.119.171/32,DIRECT
   # Russian-hosted IP fallback, after explicit domain policies.
   - GEOIP,RU,justg-vps-RU-direct
   # China-hosted IP fallback (prevents raw-IP domestic media like Tencent Meeting from hitting US VPS or UDP/QUIC REJECT)

@@ -1,9 +1,10 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
 # Synced from: sr_ai_secure_final.conf (Version: 2026.12.22.1)
 # Change: remove 100.64.0.0/10 from bypass-tun to avoid macOS ExcludedRoutes hijacking Tailscale utun route
-# Total entries: 13
+# Total entries: 14
 payload:
   - DOMAIN,login.tailscale.com
+  - DOMAIN,console.tailscale.com
   - DOMAIN-SUFFIX,claude.ai
   - DOMAIN-SUFFIX,claude.com
   - DOMAIN-SUFFIX,anthropic.com
