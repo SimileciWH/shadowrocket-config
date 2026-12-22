@@ -243,6 +243,30 @@ class FallbackProxyGroupTests(unittest.TestCase):
             self.assertNotIn(ai_domain, skip_proxy_entries)
             self.assertNotIn(f"*.{ai_domain}", skip_proxy_entries)
 
+    def test_tailscale_cgnat_not_in_bypass_tun(self):
+        text = CONF_PATH.read_text(encoding="utf-8")
+        lines = text.splitlines()
+
+        skip_proxy = next(line for line in lines if line.startswith("skip-proxy ="))
+        skip_proxy_entries = [item.strip() for item in skip_proxy.split("=", 1)[1].split(",")]
+        bypass_tun = next(line for line in lines if line.startswith("bypass-tun ="))
+        bypass_tun_entries = [item.strip() for item in bypass_tun.split("=", 1)[1].split(",")]
+
+        self.assertNotIn("100.64.0.0/10", bypass_tun_entries)
+        self.assertIn("111.231.15.226/32", bypass_tun_entries)
+
+        for entry in ("100.64.0.0/10", "ts.net", "*.ts.net"):
+            self.assertIn(entry, skip_proxy_entries)
+
+        self.assertIn("IP-CIDR,100.64.0.0/10,DIRECT,no-resolve", lines)
+        self.assertIn("DOMAIN-SUFFIX,rtkbf.com,CORP-WINDOWS", lines)
+        self.assertIn("IP-CIDR,172.26.75.18/32,CORP-WINDOWS,no-resolve", lines)
+
+        for ai_domain in ("claude.ai", "claude.com", "anthropic.com", "claudeusercontent.com"):
+            self.assertIn(f"DOMAIN-SUFFIX,{ai_domain},PROXY", lines)
+            self.assertNotIn(ai_domain, skip_proxy_entries)
+            self.assertNotIn(f"*.{ai_domain}", skip_proxy_entries)
+
 
 if __name__ == "__main__":
     unittest.main()

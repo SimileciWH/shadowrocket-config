@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.20.3)
-# Change: add [Host] mappings for Tailscale MagicDNS (*.ts.net) nodes because MBP CorpDNS=false and public DNS lacks ts.net records
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.22.1)
+# Change: remove 100.64.0.0/10 from bypass-tun to avoid macOS ExcludedRoutes hijacking Tailscale utun route
 # Total entries: 13
 payload:
   - DOMAIN,login.tailscale.com
