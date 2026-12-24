@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: CORP-WINDOWS (Company Internal)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.22.1)
-# Change: remove 100.64.0.0/10 from bypass-tun to avoid macOS ExcludedRoutes hijacking Tailscale utun route
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
+# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
 # Total entries: 10
 payload:
   - DOMAIN-SUFFIX,realtek.com

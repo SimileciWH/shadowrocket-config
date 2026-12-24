@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.22.1)
-# Change: remove 100.64.0.0/10 from bypass-tun to avoid macOS ExcludedRoutes hijacking Tailscale utun route
-# Total entries: 187
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
+# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
+# Total entries: 188
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -138,6 +138,7 @@ payload:
   - DOMAIN-SUFFIX,is.autonavi.com.gds.alibabadns.com
   - DOMAIN-SUFFIX,apple.cn
   - DOMAIN-SUFFIX,mail.me.com
+  - DOMAIN,imap.mail.me.com.akadns.net
   - DOMAIN-SUFFIX,163.com
   - DOMAIN-SUFFIX,feelgood.cn
   - DOMAIN-SUFFIX,bigmodel.cn

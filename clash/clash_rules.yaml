@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.22.1)
-# Change: remove 100.64.0.0/10 from bypass-tun to avoid macOS ExcludedRoutes hijacking Tailscale utun route
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
+# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -246,6 +246,7 @@ rules:
   # Apple CN / Mail IMAP & verified CN domestic APIs (163, Mail.me, BigModel, ByteDance Frontier, Feelgood)
   - DOMAIN-SUFFIX,apple.cn,DIRECT
   - DOMAIN-SUFFIX,mail.me.com,DIRECT
+  - DOMAIN,imap.mail.me.com.akadns.net,DIRECT
   - DOMAIN-SUFFIX,163.com,DIRECT
   - DOMAIN-SUFFIX,feelgood.cn,DIRECT
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
