@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
-# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
+# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -54,6 +54,15 @@ rules:
   # Claude Code / Desktop / updater related
   - DOMAIN,storage.googleapis.com,节点选择
   - DOMAIN,raw.githubusercontent.com,节点选择
+  # Google / Stitch / Antigravity / T3 Code must stay on PROXY and never hit domestic DNS or GEOIP,CN
+  - DOMAIN-SUFFIX,google.com,节点选择
+  - DOMAIN-SUFFIX,googleapis.com,节点选择
+  - DOMAIN-SUFFIX,gstatic.com,节点选择
+  - DOMAIN-SUFFIX,googleusercontent.com,节点选择
+  - DOMAIN-SUFFIX,googletagmanager.com,节点选择
+  - DOMAIN-SUFFIX,antigravity.google,节点选择
+  - DOMAIN-SUFFIX,t3.codes,节点选择
+  - DOMAIN-SUFFIX,t3coderelay.com,节点选择
   # Typeless direct path is intercepted on the current network.
   - DOMAIN-SUFFIX,typeless.com,节点选择
   # IP check sites should follow proxy path when validating AI exit consistency.
@@ -312,6 +321,11 @@ rules:
   - DOMAIN-SUFFIX,reachmax.cn,DIRECT
   # Auto Leak Patrol 2026-12-09
   - DOMAIN-SUFFIX,umeng.com,DIRECT
+  # Root .cn TLD & evidenced domestic direct rules (after explicit CORP-WINDOWS & PROXY rules)
+  - DOMAIN,frontier-im.douyin.com.bytedns1.com,DIRECT
+  - DOMAIN,imap.mail.me.com,DIRECT
+  - DOMAIN-SUFFIX,jd.com,DIRECT
+  - DOMAIN-SUFFIX,cn,DIRECT
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   - IP-CIDR,119.45.119.171/32,DIRECT

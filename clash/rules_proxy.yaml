@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
-# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
-# Total entries: 14
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
+# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
+# Total entries: 22
 payload:
   - DOMAIN,login.tailscale.com
   - DOMAIN,console.tailscale.com
@@ -11,6 +11,14 @@ payload:
   - DOMAIN-SUFFIX,claudeusercontent.com
   - DOMAIN,storage.googleapis.com
   - DOMAIN,raw.githubusercontent.com
+  - DOMAIN-SUFFIX,google.com
+  - DOMAIN-SUFFIX,googleapis.com
+  - DOMAIN-SUFFIX,gstatic.com
+  - DOMAIN-SUFFIX,googleusercontent.com
+  - DOMAIN-SUFFIX,googletagmanager.com
+  - DOMAIN-SUFFIX,antigravity.google
+  - DOMAIN-SUFFIX,t3.codes
+  - DOMAIN-SUFFIX,t3coderelay.com
   - DOMAIN-SUFFIX,typeless.com
   - DOMAIN-SUFFIX,ip111.cn
   - DOMAIN-SUFFIX,sspanel.net

@@ -114,7 +114,7 @@ def check_parity(
         ("PROXY", {"proxy"}, False),
     ]
     if check_corp:
-        mapping.append(("CORP-WINDOWS", {"corp-windows"}, False))
+        mapping.append(("CORP-WINDOWS", {"corp-windows", "corp-socks"}, False))
 
     missing: Dict[str, List[str]] = {}
     for target, sb_outs, skip_priv in mapping:
@@ -140,7 +140,7 @@ def check_parity(
         sfxs = [str(x).lower().lstrip(".") for x in (r.get("domain_suffix", []) or [])]
         if login_ts_dns_idx is None and "login.tailscale.com" in doms and r.get("server") == "doh-proxy":
             login_ts_dns_idx = idx
-        if ts_dns_idx is None and "tailscale.com" in sfxs and r.get("server") == "local-dns":
+        if ts_dns_idx is None and "tailscale.com" in sfxs and r.get("server") in ("local-dns", "cn-doh"):
             ts_dns_idx = idx
 
     dns_order_ok = (

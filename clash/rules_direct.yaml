@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.25.1)
-# Change: add exact direct rule for imap.mail.me.com.akadns.net (iCloud Mail IMAP CNAME) and sync v2026.12.25.1 snapshot
-# Total entries: 188
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
+# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
+# Total entries: 192
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -189,5 +189,9 @@ payload:
   - DOMAIN-SUFFIX,xhslink.cn
   - DOMAIN-SUFFIX,reachmax.cn
   - DOMAIN-SUFFIX,umeng.com
+  - DOMAIN,frontier-im.douyin.com.bytedns1.com
+  - DOMAIN,imap.mail.me.com
+  - DOMAIN-SUFFIX,jd.com
+  - DOMAIN-SUFFIX,cn
   - IP-CIDR,111.231.15.226/32
   - IP-CIDR,119.45.119.171/32
