@@ -262,7 +262,6 @@ def build_dns_config(
                 "server": "223.5.5.5",
                 "server_port": 443,
                 "path": "/dns-query",
-                "detour": "direct",
             },
             doh_proxy_srv,
         ]
