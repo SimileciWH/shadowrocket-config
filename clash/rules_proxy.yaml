@@ -1,6 +1,6 @@
 # Clash Classical Rule Provider: PROXY (Claude / Anthropic / AI)
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
-# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.30.1)
+# Change: add home ISP CIDR 112.32.128.0/17 to bypass-tun and DIRECT so remote Tailscale WireGuard UDP bypasses utun10 and preserves cone NAT hole-punching
 # Total entries: 22
 payload:
   - DOMAIN,login.tailscale.com

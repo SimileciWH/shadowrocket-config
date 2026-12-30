@@ -1,6 +1,6 @@
 # Complete Clash Rules
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
-# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.30.1)
+# Change: add home ISP CIDR 112.32.128.0/17 to bypass-tun and DIRECT so remote Tailscale WireGuard UDP bypasses utun10 and preserves cone NAT hole-punching
 # Note: 'PROXY' in Shadowrocket maps to '节点选择' in Clash.
 rules:
   # Company routes use the existing CORP-WINDOWS node configured in Shadowrocket.
@@ -329,6 +329,8 @@ rules:
   # Private VPS (111.231.15.226) resolved-IP fallback, after explicit domain policies.
   - IP-CIDR,111.231.15.226/32,DIRECT
   - IP-CIDR,119.45.119.171/32,DIRECT
+  # Home ISP broadband CIDR (matches nanjing-vps UFW emergency rule & current 112.32.128.88) for direct Tailscale UDP.
+  - IP-CIDR,112.32.128.0/17,DIRECT,no-resolve
   # Russian-hosted IP fallback, after explicit domain policies.
   - GEOIP,RU,justg-vps-RU-direct
   # China-hosted IP fallback (prevents raw-IP domestic media like Tencent Meeting from hitting US VPS or UDP/QUIC REJECT)

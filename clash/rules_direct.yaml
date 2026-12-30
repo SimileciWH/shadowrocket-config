@@ -1,7 +1,7 @@
 # Clash Classical Rule Provider: DIRECT
-# Synced from: sr_ai_secure_final.conf (Version: 2026.12.28.1)
-# Change: remove overseas Google domains from always-real-ip, add Google/Stitch/T3 PROXY suffixes before GEOIP,CN, add DOMAIN-SUFFIX,cn,DIRECT + *.cn skip-proxy and jd.com/douyin-im/imap direct rules
-# Total entries: 192
+# Synced from: sr_ai_secure_final.conf (Version: 2026.12.30.1)
+# Change: add home ISP CIDR 112.32.128.0/17 to bypass-tun and DIRECT so remote Tailscale WireGuard UDP bypasses utun10 and preserves cone NAT hole-punching
+# Total entries: 193
 payload:
   - DOMAIN,ezgo.realsil.com.cn
   - DOMAIN,mail.realtek.com
@@ -195,3 +195,4 @@ payload:
   - DOMAIN-SUFFIX,cn
   - IP-CIDR,111.231.15.226/32
   - IP-CIDR,119.45.119.171/32
+  - IP-CIDR,112.32.128.0/17,no-resolve
